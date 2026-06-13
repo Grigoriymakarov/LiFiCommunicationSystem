@@ -1,43 +1,3 @@
-"""import serial
-import time
-
-
-class PortListener():
-    def __init__(self, port, dataFile, bitrate):
-        self.port = port
-        self.dataFile = dataFile
-        self.bitrate = bitrate
-
-    def listenWrite(self):
-        ser = serial.Serial(self.port, self.bitrate)
-        time.sleep(2)
-        bytes_data_array = []
-        last_conn_time = time.time()
-        f = True
-
-        while f:
-            if ser.in_waiting > 0:
-                incom_data = ser.read(1)
-                bytes_data_array.append(incom_data)
-                last_conn_time = time.time()
-            elif time.time() - last_conn_time >10:
-                f = False
-                print("programm termminated")
-
-        #print(''.join('1' if byte == b'\x01' else '0' for byte in bytes_data_array))
-
-
-        for i in range(len(bytes_data_array)):
-            bytes_data_array[i] = int.from_bytes(bytes_data_array[i], 'big')
-
-        print(bytes_data_array)
-
-        with open(self.dataFile, "w") as wf:
-            for elem in bytes_data_array:
-                wf.write(str(elem))
-
-        ser.close()"""
-
 import serial
 import time
 
@@ -94,8 +54,6 @@ class PortListener():
         for i in range(len(bytes_data_array)):
             bytes_data_array[i] = int.from_bytes(bytes_data_array[i], 'big')
 
-        #print(bytes_data_array)
-        #print(len(bytes_data_array))
 
         with open(self.dataFile, "w") as wf:
             for elem in bytes_data_array:
